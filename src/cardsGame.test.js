@@ -8,4 +8,8 @@ describe('cardsGame', () => {
   it('Josh wins every round', () => {
     expect(cardsGame(['2', '3', '4'], ['A', 'K', 'Q'])).toBe('Josh wins 3 to 0');
   });
+
+  it('all rounds tie -> "Tie"', () => {
+    expect(cardsGame(['7', '7', '7'], ['7', '7', '7'])).toBe('Tie');
+  });
 });
