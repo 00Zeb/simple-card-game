@@ -10,6 +10,7 @@ function cardsGame(steveDeck, joshDeck) {
     else if (j > s) josh++;
   }
   if (steve > josh) return `Steve wins ${steve} to ${josh}`;
+  if (josh > steve) return `Josh wins ${josh} to ${steve}`;
   return 'Tie';
 }
 
