@@ -16,4 +16,8 @@ describe('cardsGame', () => {
   it('empty decks -> "Tie"', () => {
     expect(cardsGame([], [])).toBe('Tie');
   });
+
+  it('tied cards award no points to either player', () => {
+    expect(cardsGame(['A', '2', '2'], ['A', '3', '4'])).toBe('Josh wins 2 to 0');
+  });
 });
