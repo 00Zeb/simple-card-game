@@ -20,4 +20,10 @@ describe('cardsGame', () => {
   it('tied cards award no points to either player', () => {
     expect(cardsGame(['A', '2', '2'], ['A', '3', '4'])).toBe('Josh wins 2 to 0');
   });
+
+  it('ranks cards lowest to highest: 2,3,...,9,T,J,Q,K,A', () => {
+    const steve = ['2', '3', 'T', 'J', 'Q', 'K', 'A'];
+    const josh = ['3', '4', '9', 'T', 'J', 'Q', 'K'];
+    expect(cardsGame(steve, josh)).toBe('Steve wins 5 to 2');
+  });
 });
