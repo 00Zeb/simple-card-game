@@ -4,11 +4,15 @@ function cardsGame(steveDeck, joshDeck) {
   let steve = 0;
   let josh = 0;
   for (let i = 0; i < steveDeck.length; i++) {
-    const s = RANKS.indexOf(steveDeck[i]);
-    const j = RANKS.indexOf(joshDeck[i]);
-    if (s > j) steve++;
-    else if (j > s) josh++;
+    const steveRank = RANKS.indexOf(steveDeck[i]);
+    const joshRank = RANKS.indexOf(joshDeck[i]);
+    if (steveRank > joshRank) steve++;
+    else if (joshRank > steveRank) josh++;
   }
+  return outcome(steve, josh);
+}
+
+function outcome(steve, josh) {
   if (steve > josh) return `Steve wins ${steve} to ${josh}`;
   if (josh > steve) return `Josh wins ${josh} to ${steve}`;
   return 'Tie';
