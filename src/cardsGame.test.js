@@ -12,4 +12,8 @@ describe('cardsGame', () => {
   it('all rounds tie -> "Tie"', () => {
     expect(cardsGame(['7', '7', '7'], ['7', '7', '7'])).toBe('Tie');
   });
+
+  it('empty decks -> "Tie"', () => {
+    expect(cardsGame([], [])).toBe('Tie');
+  });
 });
